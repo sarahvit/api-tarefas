@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Param, Post, Put } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Put } from "@nestjs/common";
 import { TasksService } from "./tasks.service.js";
 import { CreateTasksDto } from "./dtos/create-task.dto.js";
+import { UpdateTaskDto } from "./dtos/update-task.dto.js";
 
 
 @Controller('tasks')
@@ -20,8 +21,12 @@ export class TasksController {
         return this.tasksService.findOne(id);
     }
     @Put(':id')
-    async update(@Param('id') id: string){
-        return
+    async update(@Param('id') id: string, @Body() body: UpdateTaskDto  ){
+        return this.tasksService.update(id, body.title, body.completed);
+    }
+    @Delete(':id')
+    async delete(@Param('id') id: string){
+        return this.tasksService.delete(id);
     }
 }
 
