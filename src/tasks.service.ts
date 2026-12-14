@@ -9,5 +9,14 @@ export class TasksService {
     async create(title: string): Promise<Task>{
         return this.tasksRepository.create(title);
     }
-
+    async findAll(): Promise<Task[]>{
+        return this.tasksRepository.findAll();
+    }
+    async findOne(id: string): Promise<Task>{
+        const task = await this.tasksRepository.findOne(id);
+        if (!task){
+            throw new Error(`Task with id ${id} not found`);
+        }
+        return task;
+    }
 }

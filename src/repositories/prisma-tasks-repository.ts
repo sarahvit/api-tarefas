@@ -18,4 +18,15 @@ export class PrismaTasksRepository implements TasksRepository {
         );
     }
 
+    async findAll(): Promise<Task[]>{
+        return this.prisma.task.findMany();
+    }
+
+    async findOne(id: string): Promise<Task | null>{
+        return this.prisma.task.findUnique({
+            where: {
+                id: id,
+            }
+        });
+    }
 }
